@@ -54,8 +54,7 @@
     width: 500px;
     max-width: 46%;
     height: auto;
-    // Hòa nền trắng của hình vào nền gradient
-    mix-blend-mode: multiply;
+    // Hình đã có nền trong suốt nên đặt thẳng lên gradient
   }
 
   &__section {
