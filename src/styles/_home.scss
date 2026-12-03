@@ -1,0 +1,85 @@
+// Trang chủ S10.
+@use "tokens" as *;
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-spacing-layout-section-y);
+
+  &__hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    background: var(--semantic-color-bg-surface);
+    border-radius: var(--semantic-radius-lg);
+  }
+  &__hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+
+    h1 {
+      @include text(display);
+      color: var(--semantic-color-content-primary);
+    }
+    p {
+      @include text(body-lg);
+      color: var(--semantic-color-content-secondary);
+    }
+  }
+  &__hero-img {
+    width: 480px;
+    max-width: 45%;
+    height: auto;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h2 {
+      @include text(h2);
+      color: var(--semantic-color-content-primary);
+    }
+  }
+}
+
+// Lưới khóa học: 4 cột desktop / 2 tablet / 1 phone
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--semantic-spacing-layout-grid-gap);
+}
+
+.state-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 0;
+  color: var(--semantic-color-content-secondary);
+  @include text(body);
+}
+
+@media (max-width: 1023px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home__hero {
+    padding: 24px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+  .home__hero-img {
+    display: none; // ẩn hình minh họa trên điện thoại
+  }
+}

@@ -1,10 +1,93 @@
-// S10 · Trang chủ
-// TODO: xây dựng đầy đủ theo master-spec (xem 09-handoff/dev-handoff.md).
+// S10 · Trang chủ: hero + danh mục + lưới khóa học nổi bật.
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getCategories, getCourses } from "../services/courseApi";
+import CourseCard from "../components/CourseCard";
+import hero from "../assets/hero.png";
+
 function HomePage() {
+  const [categories, setCategories] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  // Tải dữ liệu trang chủ
+  function loadData() {
+    setLoading(true);
+    setError(false);
+    // Gọi song song: danh mục + danh sách khóa học
+    Promise.all([getCategories(), getCourses()])
+      .then(([catRes, courseRes]) => {
+        setCategories(catRes.data);
+        setCourses(courseRes.data.slice(0, 8)); // trang chủ chỉ hiện 8 khóa
+      })
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
   return (
-    <div style={{ padding: 16 }}>
-      <h1>S10 · Trang chủ</h1>
-      <p>Trang đang được xây dựng.</p>
+    <div className="home">
+      {/* Hero */}
+      <section className="home__hero">
+        <div className="home__hero-text">
+          <h1>Học lập trình cùng CyberSoft</h1>
+          <p>Khóa học thực chiến từ cơ bản đến nâng cao, đăng ký và học ngay.</p>
+          <Link to="/tim-kiem?q=" className="btn-primary">
+            Khám phá khóa học
+          </Link>
+        </div>
+        <img className="home__hero-img" src={hero} alt="" />
+      </section>
+
+      {/* Danh mục khóa học */}
+      {categories.length > 0 && (
+        <section className="home__section">
+          <h2>Danh mục</h2>
+          <div className="chip-list">
+            {categories.map((cat) => (
+              <Link
+                key={cat.maDanhMuc}
+                to={`/danh-muc/${cat.maDanhMuc}`}
+                className="chip"
+              >
+                {cat.tenDanhMuc}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Lưới khóa học */}
+      <section className="home__section">
+        <h2>Khóa học nổi bật</h2>
+
+        {loading && <p className="state-msg">Đang tải khóa học...</p>}
+
+        {error && (
+          <div className="state-msg">
+            <p>Không tải được dữ liệu. Vui lòng thử lại.</p>
+            <button type="button" className="btn-primary" onClick={loadData}>
+              Thử lại
+            </button>
+          </div>
+        )}
+
+        {!loading && !error && courses.length === 0 && (
+          <p className="state-msg">Chưa có khóa học.</p>
+        )}
+
+        {!loading && !error && courses.length > 0 && (
+          <div className="course-grid">
+            {courses.map((course) => (
+              <CourseCard key={course.maKhoaHoc} course={course} />
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

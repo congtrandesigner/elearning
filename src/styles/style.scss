@@ -1,5 +1,8 @@
 // File style chung của cả app. Import 1 lần trong main.jsx.
 @use "tokens" as *; // nạp tất cả biến token (--primitive / --semantic / --component) + mixin text()
+@use "layout";      // header, footer, vùng nội dung
+@use "home";        // trang chủ
+@use "components";  // nút, chip, thẻ khóa học
 
 // ---- Reset đơn giản ----
 * {

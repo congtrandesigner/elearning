@@ -1,0 +1,130 @@
+// Các thành phần dùng lại nhiều nơi: nút, chip, thẻ khóa học.
+@use "tokens" as *;
+
+// ---- Nút ----
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--component-button-height);
+  padding-inline: var(--component-button-padding-x);
+  border: none;
+  border-radius: var(--component-button-radius);
+  background: var(--component-button-primary-background);
+  color: var(--component-button-primary-content);
+  @include text(button);
+
+  &:hover {
+    background: var(--component-button-primary-background-hover);
+    color: var(--component-button-primary-content);
+  }
+  &:active {
+    background: var(--component-button-primary-background-pressed);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--component-button-focus-ring);
+  }
+}
+
+.btn-text {
+  border: none;
+  background: transparent;
+  color: var(--semantic-color-content-primary);
+  @include text(button);
+  &:hover {
+    color: var(--semantic-color-content-link);
+  }
+}
+
+// ---- Chip (danh mục / bộ lọc) ----
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--component-chip-height);
+  padding-inline: var(--component-chip-padding-x);
+  border-radius: var(--component-chip-radius);
+  background: var(--component-chip-background);
+  color: var(--component-chip-content);
+  @include text(chip);
+
+  &:hover {
+    background: var(--component-chip-hover-background);
+    color: var(--component-chip-content);
+  }
+  &.is-selected {
+    background: var(--component-chip-selected-background);
+    color: var(--component-chip-selected-content);
+  }
+}
+
+// ---- Thẻ khóa học ----
+.course-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--component-card-background);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--component-card-radius);
+  overflow: hidden;
+  color: var(--component-card-content);
+  transition: box-shadow 200ms, transform 200ms;
+
+  &:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+    color: var(--component-card-content);
+  }
+
+  &__image {
+    aspect-ratio: 16 / 9;
+    background: var(--semantic-color-bg-surface-subtle);
+  }
+  &__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &__image-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--semantic-color-content-tertiary);
+    .icon {
+      font-size: 40px;
+    }
+  }
+
+  &__body {
+    padding: var(--semantic-spacing-layout-card-padding-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__title {
+    @include text(title);
+    // giới hạn 2 dòng, thừa thì "..."
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--semantic-color-content-secondary);
+    @include text(caption);
+    .icon {
+      font-size: 20px;
+    }
+  }
+}

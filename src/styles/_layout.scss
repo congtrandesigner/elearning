@@ -1,0 +1,107 @@
+// Header + footer + vùng nội dung của phần học viên.
+@use "tokens" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--semantic-color-bg-surface);
+  border-bottom: 1px solid var(--semantic-color-border-default);
+
+  &__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px var(--semantic-spacing-layout-page-x-desktop);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__logo img {
+    height: 32px;
+    width: auto;
+  }
+
+  &__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--component-text-input-height);
+    padding-inline: 12px;
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--component-text-input-radius);
+    background: var(--semantic-color-bg-surface);
+
+    &:focus-within {
+      border-color: var(--semantic-color-border-focus);
+    }
+    .icon {
+      font-size: 20px;
+      color: var(--semantic-color-content-secondary);
+    }
+    input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      @include text(body);
+      color: var(--semantic-color-content-primary);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.site-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--semantic-spacing-layout-section-y)
+    var(--semantic-spacing-layout-page-x-desktop);
+  min-height: 60vh;
+}
+
+.site-footer {
+  background: var(--semantic-color-bg-surface);
+  border-top: 1px solid var(--semantic-color-border-default);
+
+  &__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px var(--semantic-spacing-layout-page-x-desktop);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--semantic-color-content-secondary);
+    @include text(caption);
+  }
+  &__logo {
+    height: 28px;
+    width: auto;
+  }
+}
+
+// ---- Màn hình nhỏ ----
+@media (max-width: 1023px) {
+  .site-header__inner,
+  .site-main,
+  .site-footer__inner {
+    padding-inline: var(--semantic-spacing-layout-page-x-tablet);
+  }
+}
+
+@media (max-width: 599px) {
+  .site-header__inner,
+  .site-main,
+  .site-footer__inner {
+    padding-inline: var(--semantic-spacing-layout-page-x-phone);
+  }
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
