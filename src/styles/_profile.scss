@@ -1,0 +1,73 @@
+// Trang hồ sơ (S14) + tab dùng chung.
+@use "tokens" as *;
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  h1 {
+    @include text(h2);
+    color: var(--semantic-color-content-primary);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    @include text(body);
+    color: var(--semantic-color-content-primary);
+
+    .btn-primary {
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+  }
+
+  &__courses {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+// Tab (dùng lại được ở trang admin ghi danh)
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--semantic-color-border-default);
+
+  &__item {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    @include text(button);
+    color: var(--semantic-color-content-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+
+    &:hover {
+      color: var(--semantic-color-content-primary);
+    }
+    &.is-active {
+      color: var(--semantic-color-content-nav-active);
+      border-bottom-color: var(--semantic-color-action-primary-default);
+    }
+  }
+}
+
+// 1 dòng khóa học trong "Khóa học của tôi"
+.my-course {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: var(--semantic-color-bg-surface);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-md);
+
+  &__name {
+    @include text(title);
+  }
+}

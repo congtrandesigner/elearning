@@ -1,0 +1,100 @@
+// Hộp thoại (modal) + form dùng chung trong hộp thoại.
+@use "tokens" as *;
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--semantic-color-bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--semantic-color-bg-surface);
+  border-radius: var(--semantic-radius-lg);
+  box-shadow: var(--shadow-dialog);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--semantic-color-border-default);
+
+    h2 {
+      @include text(h3);
+      color: var(--semantic-color-content-primary);
+    }
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: var(--semantic-color-content-secondary);
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--semantic-radius-md);
+    &:hover {
+      background: var(--semantic-color-bg-hover);
+    }
+  }
+
+  &__body {
+    padding: 24px;
+  }
+}
+
+// Form trong hộp thoại
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    @include text(label);
+    color: var(--semantic-color-content-primary);
+  }
+
+  input,
+  textarea,
+  select {
+    height: var(--component-text-input-height);
+    padding-inline: 12px;
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--component-text-input-radius);
+    background: var(--component-text-input-background);
+    color: var(--component-text-input-content);
+    @include text(body);
+
+    &:focus {
+      outline: none;
+      border-color: var(--semantic-color-border-focus);
+    }
+    &:disabled {
+      background: var(--semantic-color-bg-disabled);
+      color: var(--semantic-color-content-disabled);
+    }
+  }
+
+  &__error {
+    @include text(caption);
+    color: var(--semantic-color-content-error);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+  }
+}
