@@ -30,6 +30,13 @@ VITE_TOKEN_CYBERSOFT=      # chỉ điền khi có token hợp lệ, chưa có t
 
 Mọi request đều gắn header `TokenCybersoft`. Request cần đăng nhập thì gắn thêm `Authorization: Bearer <accessToken>`.
 
+## Chế độ demo (chạy khi chưa có token)
+
+Khi `.env` chưa điền `VITE_TOKEN_CYBERSOFT`, app tự chạy ở **chế độ demo**: dùng dữ liệu mẫu trong `src/mock/data.js` thay cho API thật. Nhờ đó xem được giao diện mà không cần token.
+
+- Đăng nhập thử: gõ tài khoản **`gv`** (bất kỳ mật khẩu) để vào vai Giáo vụ (trang quản trị); gõ tài khoản khác để vào vai Học viên.
+- Khi có token hợp lệ, điền vào `.env` → app **tự chuyển sang API thật**, không cần sửa code.
+
 ## Cấu trúc thư mục
 
 ```

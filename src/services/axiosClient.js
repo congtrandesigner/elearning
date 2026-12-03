@@ -3,6 +3,10 @@
 // Nếu đã đăng nhập thì gắn thêm Authorization: Bearer <accessToken>.
 import axios from "axios";
 
+// Bật chế độ dữ liệu demo khi CHƯA có token trong .env.
+// Có token hợp lệ -> USE_MOCK = false -> dùng API thật.
+export const USE_MOCK = !import.meta.env.VITE_TOKEN_CYBERSOFT;
+
 const axiosClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
