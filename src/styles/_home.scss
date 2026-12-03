@@ -7,33 +7,46 @@
   gap: var(--semantic-spacing-layout-section-y);
 
   &__hero {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 40px;
-    padding: 40px;
-    background: var(--semantic-color-bg-surface);
+    padding: 48px 56px;
+    min-height: 360px;
     border-radius: var(--semantic-radius-lg);
+    overflow: hidden;
+    // Nền gradient + sóng (ảnh bg-hero trong src/assets)
+    background: url("../assets/bg-hero.png") center / cover no-repeat;
   }
   &__hero-text {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
     align-items: flex-start;
+    z-index: 1;
 
     h1 {
       @include text(display);
+      line-height: 1.15;
       color: var(--semantic-color-content-primary);
     }
     p {
       @include text(body-lg);
       color: var(--semantic-color-content-secondary);
+      max-width: 440px;
     }
   }
+  // "CyberSoft" tô màu xanh thương hiệu
+  &__hero-brand {
+    color: var(--semantic-color-content-link);
+  }
   &__hero-img {
-    width: 480px;
-    max-width: 45%;
+    width: 500px;
+    max-width: 46%;
     height: auto;
+    // Hòa nền trắng của hình vào nền gradient
+    mix-blend-mode: multiply;
   }
 
   &__section {
