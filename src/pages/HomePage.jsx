@@ -31,20 +31,22 @@ function HomePage() {
 
   return (
     <div className="home">
-      {/* Hero */}
+      {/* Hero - nền tràn full chiều ngang, nội dung căn giữa theo khung */}
       <section className="home__hero">
-        <div className="home__hero-text">
-          <h1>
-            Học lập trình cùng
-            <br />
-            <span className="home__hero-brand">CyberSoft</span>
-          </h1>
-          <p>Khóa học thực chiến từ cơ bản đến nâng cao, đăng ký và học ngay.</p>
-          <Link to="/tim-kiem?q=" className="btn-primary">
-            Khám phá khóa học <span className="icon">arrow_forward</span>
-          </Link>
+        <div className="home__hero-inner">
+          <div className="home__hero-text">
+            <h1>
+              Học lập trình cùng
+              <br />
+              <span className="home__hero-brand">CyberSoft</span>
+            </h1>
+            <p>Khóa học thực chiến từ cơ bản đến nâng cao, đăng ký và học ngay.</p>
+            <Link to="/tim-kiem?q=" className="btn-primary">
+              Khám phá khóa học <span className="icon">arrow_forward</span>
+            </Link>
+          </div>
+          <img className="home__hero-img" src={hero} alt="" />
         </div>
-        <img className="home__hero-img" src={hero} alt="" />
       </section>
 
       {/* Danh mục khóa học */}

@@ -8,15 +8,24 @@
 
   &__hero {
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    padding: 48px 56px;
-    min-height: 360px;
-    border-radius: var(--semantic-radius-lg);
+    // Tràn full chiều ngang màn hình (thoát khỏi khung giữa)
+    width: auto;
+    margin-inline: calc(50% - 50vw);
+    // Kéo lên sát header (bù phần padding trên của site-main)
+    margin-top: calc(-1 * var(--semantic-spacing-layout-section-y));
     overflow: hidden;
     // Nền gradient + sóng (ảnh bg-hero trong src/assets)
     background: url("../assets/bg-hero.png") center / cover no-repeat;
+  }
+  // Nội dung hero căn giữa theo khung nội dung
+  &__hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    min-height: 360px;
+    padding: 48px var(--semantic-spacing-layout-page-x-desktop);
   }
   &__hero-text {
     flex: 1;
@@ -82,15 +91,19 @@
   .course-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .home__hero {
-    padding: 24px;
+  .home__hero-inner {
     gap: 24px;
+    min-height: 280px;
+    padding: 32px var(--semantic-spacing-layout-page-x-tablet);
   }
 }
 
 @media (max-width: 599px) {
   .course-grid {
     grid-template-columns: 1fr;
+  }
+  .home__hero-inner {
+    padding: 28px var(--semantic-spacing-layout-page-x-phone);
   }
   .home__hero-img {
     display: none; // ẩn hình minh họa trên điện thoại

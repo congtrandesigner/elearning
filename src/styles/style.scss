@@ -16,6 +16,11 @@
   box-sizing: border-box;
 }
 
+// Chặn thanh cuộn ngang do phần hero tràn full gây ra
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Roboto", Arial, sans-serif;
   background: var(--semantic-color-bg-page);
