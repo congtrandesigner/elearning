@@ -1,9 +1,12 @@
 // Khung trang quản trị (S02): sidebar + nội dung. Chỉ Giáo vụ (GV) được vào.
+// Màn hình nhỏ: sidebar ẩn thành drawer, mở bằng nút ☰.
+import { useState } from "react";
 import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
 
 function AdminLayout() {
   const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const userJson = localStorage.getItem("user");
   const user = userJson ? JSON.parse(userJson) : null;
 
@@ -24,13 +27,18 @@ function AdminLayout() {
     );
   }
 
+  const closeDrawer = () => setDrawerOpen(false);
+
   return (
     <div className="admin-layout">
-      <aside className="admin-sidebar">
-        <Link to="/" className="admin-sidebar__logo">
+      {/* Nền mờ khi mở drawer trên mobile */}
+      {drawerOpen && <div className="admin-scrim" onClick={closeDrawer} />}
+
+      <aside className={"admin-sidebar" + (drawerOpen ? " is-open" : "")}>
+        <Link to="/" className="admin-sidebar__logo" onClick={closeDrawer}>
           <img src={logo} alt="CyberSoft" />
         </Link>
-        <nav className="admin-sidebar__nav">
+        <nav className="admin-sidebar__nav" onClick={closeDrawer}>
           <NavLink to="/admin/nguoi-dung">
             <span className="icon">group</span> Quản lý người dùng
           </NavLink>
@@ -44,14 +52,24 @@ function AdminLayout() {
             <span className="icon">person</span> Ghi danh theo học viên
           </NavLink>
         </nav>
-        <Link to="/" className="admin-sidebar__back">
+        <Link to="/" className="admin-sidebar__back" onClick={closeDrawer}>
           <span className="icon">arrow_back</span> Về trang học viên
         </Link>
       </aside>
 
-      <main className="admin-main">
-        <Outlet />
-      </main>
+      <div className="admin-content">
+        {/* Thanh trên cùng chỉ hiện ở màn hình nhỏ: nút mở menu */}
+        <div className="admin-topbar">
+          <button type="button" className="admin-topbar__menu" onClick={() => setDrawerOpen(true)}>
+            <span className="icon">menu</span>
+          </button>
+          <img src={logo} alt="CyberSoft" className="admin-topbar__logo" />
+        </div>
+
+        <main className="admin-main">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }

@@ -67,10 +67,46 @@
 }
 
 // ---- Vùng nội dung ----
+.admin-content {
+  flex: 1;
+  min-width: 0; // để bảng tràn ngang cuộn được, không đẩy layout
+  display: flex;
+  flex-direction: column;
+}
+
 .admin-main {
   flex: 1;
   padding: 32px;
   overflow-x: auto;
+}
+
+// Thanh trên cùng + nền mờ: mặc định ẩn (chỉ dùng ở màn hình nhỏ)
+.admin-topbar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--semantic-color-bg-surface);
+  border-bottom: 1px solid var(--semantic-color-border-default);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  &__menu {
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    padding: 6px;
+    border-radius: var(--semantic-radius-md);
+    color: var(--semantic-color-content-primary);
+    .icon { font-size: 24px; }
+    &:hover { background: var(--semantic-color-bg-hover); }
+  }
+  &__logo { height: 28px; width: auto; }
+}
+
+.admin-scrim {
+  display: none;
 }
 
 .admin-page {
@@ -242,12 +278,35 @@
   }
 }
 
-// ---- Màn hình nhỏ: sidebar co lại ----
+// ---- Màn hình nhỏ: sidebar thành drawer trượt ----
 @media (max-width: 768px) {
+  .admin-topbar { display: flex; }
+
   .admin-sidebar {
-    width: 72px;
-    a span:not(.icon),
-    &__logo img { display: none; }
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: var(--shadow-dialog);
+
+    &.is-open { transform: translateX(0); }
   }
+
+  .admin-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: var(--semantic-color-bg-overlay);
+  }
+
   .admin-main { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar { transition: none; }
 }
