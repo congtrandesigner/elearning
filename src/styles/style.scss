@@ -7,6 +7,7 @@
 @use "profile";     // hồ sơ + tab (S14)
 @use "dialog";      // hộp thoại + form dùng chung
 @use "admin";       // trang quản trị (S02, S03, ...)
+@use "toast";       // thông báo toast
 @use "components";  // nút, chip, thẻ khóa học
 
 // ---- Reset đơn giản ----

@@ -3,9 +3,11 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { login, register } from "../services/userApi";
 import logo from "../assets/logo.png";
+import { useToast } from "../components/Toast";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const toast = useToast();
   const [mode, setMode] = useState("login"); // "login" | "register"
   const [form, setForm] = useState({
     taiKhoan: "",
@@ -24,6 +26,7 @@ function LoginPage() {
   // Sau khi đăng nhập thành công: lưu phiên và điều hướng
   function onLoggedIn(user) {
     localStorage.setItem("user", JSON.stringify(user));
+    toast(mode === "register" ? "Đăng ký thành công" : "Đăng nhập thành công");
     if (user.maLoaiNguoiDung === "GV") {
       navigate("/admin/nguoi-dung"); // GV vào trang quản trị
     } else {

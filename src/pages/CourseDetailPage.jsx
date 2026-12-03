@@ -3,10 +3,12 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getCourseDetail } from "../services/courseApi";
 import { registerCourse } from "../services/enrollApi";
+import { useToast } from "../components/Toast";
 
 function CourseDetailPage() {
   const { maKhoaHoc } = useParams();
   const navigate = useNavigate();
+  const toast = useToast();
 
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,11 +48,13 @@ function CourseDetailPage() {
     registerCourse(course.maKhoaHoc, user.taiKhoan)
       .then(() => {
         setMessage({ type: "success", text: "Đã gửi yêu cầu ghi danh. Vui lòng chờ duyệt." });
+        toast("Đã gửi yêu cầu ghi danh");
       })
       .catch((err) => {
         const text =
           err.response?.data || "Ghi danh thất bại. Vui lòng thử lại.";
         setMessage({ type: "error", text: String(text) });
+        toast(String(text), "error");
       })
       .finally(() => setEnrolling(false));
   }

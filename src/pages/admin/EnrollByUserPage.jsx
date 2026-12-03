@@ -9,8 +9,10 @@ import {
   approveEnroll,
   cancelEnroll,
 } from "../../services/enrollAdminApi";
+import { useToast } from "../../components/Toast";
 
 function EnrollByUserPage() {
+  const toast = useToast();
   const [searchParams] = useSearchParams();
   const [users, setUsers] = useState([]);
   const [taiKhoan, setTaiKhoan] = useState(searchParams.get("taiKhoan") || "");
@@ -50,10 +52,16 @@ function EnrollByUserPage() {
   }
 
   function approve(maKhoaHoc) {
-    approveEnroll(maKhoaHoc, taiKhoan).then(() => loadLists(taiKhoan));
+    approveEnroll(maKhoaHoc, taiKhoan).then(() => {
+      toast("Đã ghi danh khóa học");
+      loadLists(taiKhoan);
+    });
   }
   function cancel(maKhoaHoc) {
-    cancelEnroll(maKhoaHoc, taiKhoan).then(() => loadLists(taiKhoan));
+    cancelEnroll(maKhoaHoc, taiKhoan).then(() => {
+      toast("Đã cập nhật danh sách");
+      loadLists(taiKhoan);
+    });
   }
 
   function renderList(items, actions) {

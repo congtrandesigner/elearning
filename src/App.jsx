@@ -2,6 +2,7 @@
 // 2 phần: trang học viên (công khai) và trang quản trị /admin (chỉ GV).
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import { ToastProvider } from "./components/Toast";
 import StudentLayout from "./components/StudentLayout";
 import AdminLayout from "./components/AdminLayout";
 
@@ -22,6 +23,7 @@ import EnrollByUserPage from "./pages/admin/EnrollByUserPage";
 function App() {
   return (
     <BrowserRouter>
+      <ToastProvider>
       <Routes>
         {/* Phần học viên: dùng chung layout có header + footer */}
         <Route element={<StudentLayout />}>
@@ -46,6 +48,7 @@ function App() {
         {/* Không tìm thấy trang */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

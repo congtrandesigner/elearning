@@ -4,9 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { getUsers, deleteUser } from "../../services/userAdminApi";
 import UserFormDialog from "../../components/UserFormDialog";
 import ConfirmDialog from "../../components/ConfirmDialog";
+import { useToast } from "../../components/Toast";
 
 function UsersPage() {
   const navigate = useNavigate();
+  const toast = useToast();
   const [users, setUsers] = useState([]);
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
@@ -38,6 +40,7 @@ function UsersPage() {
     return deleteUser(deleting.taiKhoan).then(() => {
       setDeleting(null);
       loadData();
+      toast("Đã xóa người dùng");
     });
   }
 
@@ -123,6 +126,7 @@ function UsersPage() {
           user={editing.taiKhoan ? editing : null}
           onClose={() => setEditing(null)}
           onSaved={() => {
+            toast(editing.taiKhoan ? "Đã cập nhật người dùng" : "Đã thêm người dùng");
             setEditing(null);
             loadData();
           }}

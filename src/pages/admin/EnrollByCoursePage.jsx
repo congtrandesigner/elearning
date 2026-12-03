@@ -9,8 +9,10 @@ import {
   approveEnroll,
   cancelEnroll,
 } from "../../services/enrollAdminApi";
+import { useToast } from "../../components/Toast";
 
 function EnrollByCoursePage() {
+  const toast = useToast();
   const [courses, setCourses] = useState([]);
   const [maKhoaHoc, setMaKhoaHoc] = useState("");
   const [tab, setTab] = useState("cho"); // cho | duyet | chua
@@ -46,11 +48,17 @@ function EnrollByCoursePage() {
 
   // Duyệt hoặc ghi danh 1 học viên
   function approve(taiKhoan) {
-    approveEnroll(maKhoaHoc, taiKhoan).then(() => loadLists(maKhoaHoc));
+    approveEnroll(maKhoaHoc, taiKhoan).then(() => {
+      toast("Đã ghi danh học viên");
+      loadLists(maKhoaHoc);
+    });
   }
   // Hủy / từ chối
   function cancel(taiKhoan) {
-    cancelEnroll(maKhoaHoc, taiKhoan).then(() => loadLists(maKhoaHoc));
+    cancelEnroll(maKhoaHoc, taiKhoan).then(() => {
+      toast("Đã cập nhật danh sách");
+      loadLists(maKhoaHoc);
+    });
   }
 
   // Dòng học viên + nút thao tác theo tab

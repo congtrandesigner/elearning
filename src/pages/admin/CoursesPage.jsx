@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { getAdminCourses, deleteCourse } from "../../services/courseAdminApi";
 import CourseFormDialog from "../../components/CourseFormDialog";
 import ConfirmDialog from "../../components/ConfirmDialog";
+import { useToast } from "../../components/Toast";
 
 function CoursesPage() {
+  const toast = useToast();
   const [courses, setCourses] = useState([]);
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
@@ -36,6 +38,7 @@ function CoursesPage() {
     return deleteCourse(deleting.maKhoaHoc).then(() => {
       setDeleting(null);
       loadData();
+      toast("Đã xóa khóa học");
     });
   }
 
@@ -114,6 +117,7 @@ function CoursesPage() {
           course={editing.maKhoaHoc ? editing : null}
           onClose={() => setEditing(null)}
           onSaved={() => {
+            toast(editing.maKhoaHoc ? "Đã cập nhật khóa học" : "Đã thêm khóa học");
             setEditing(null);
             loadData();
           }}

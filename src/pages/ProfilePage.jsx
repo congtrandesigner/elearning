@@ -4,9 +4,11 @@ import { useNavigate, Link } from "react-router-dom";
 import { getMyInfo } from "../services/userApi";
 import { cancelCourse } from "../services/enrollApi";
 import EditProfileDialog from "../components/EditProfileDialog";
+import { useToast } from "../components/Toast";
 
 function ProfilePage() {
   const navigate = useNavigate();
+  const toast = useToast();
 
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,8 +42,11 @@ function ProfilePage() {
   // Hủy đăng ký 1 khóa học rồi tải lại
   function handleCancel(maKhoaHoc) {
     cancelCourse(maKhoaHoc, info.taiKhoan)
-      .then(() => loadData())
-      .catch(() => alert("Hủy đăng ký thất bại."));
+      .then(() => {
+        toast("Đã hủy đăng ký khóa học");
+        loadData();
+      })
+      .catch(() => toast("Hủy đăng ký thất bại", "error"));
   }
 
   if (loading) return <p className="state-msg">Đang tải...</p>;
@@ -126,6 +131,7 @@ function ProfilePage() {
           onSaved={(updated) => {
             setInfo({ ...info, ...updated });
             setShowEdit(false);
+            toast("Đã cập nhật thông tin");
           }}
         />
       )}

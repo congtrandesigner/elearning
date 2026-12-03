@@ -2,9 +2,11 @@
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import logo from "../assets/logo.png";
+import { useToast } from "./Toast";
 
 function StudentLayout() {
   const navigate = useNavigate();
+  const toast = useToast();
   const [keyword, setKeyword] = useState("");
 
   // Lấy thông tin đăng nhập đang lưu (nếu có)
@@ -22,6 +24,7 @@ function StudentLayout() {
   function handleLogout() {
     localStorage.removeItem("user");
     navigate("/");
+    toast("Đã đăng xuất");
   }
 
   return (
