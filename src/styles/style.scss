@@ -1,0 +1,55 @@
+// File style chung của cả app. Import 1 lần trong main.jsx.
+@use "tokens" as *; // nạp tất cả biến token (--primitive / --semantic / --component) + mixin text()
+
+// ---- Reset đơn giản ----
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  background: var(--semantic-color-bg-page);
+  color: var(--semantic-color-content-primary);
+  @include text(body);
+}
+
+a {
+  color: var(--semantic-color-content-link);
+  text-decoration: none;
+  &:hover {
+    color: var(--semantic-color-content-link-hover);
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+// ---- Icon Material Symbols (dùng dạng ligature: <span class="icon">search</span>) ----
+.icon {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  font-size: 24px;
+  display: inline-block;
+  user-select: none;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+}
+
+// Tắt chuyển động khi người dùng yêu cầu giảm hiệu ứng
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
