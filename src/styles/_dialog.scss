@@ -91,6 +91,12 @@
     color: var(--semantic-color-content-error);
   }
 
+  // Lỗi hiển thị ngay dưới từng ô nhập
+  .field-error {
+    @include text(caption);
+    color: var(--semantic-color-content-error);
+  }
+
   &__preview {
     width: 100%;
     max-height: 200px;

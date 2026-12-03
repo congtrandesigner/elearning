@@ -30,13 +30,18 @@ function CourseFormDialog({ course, onClose, onSaved }) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  // Chọn ảnh -> xem trước
+  // Chọn ảnh -> kiểm tra dung lượng rồi xem trước
   function handleFile(e) {
     const f = e.target.files[0];
-    if (f) {
-      setFile(f);
-      setPreview(URL.createObjectURL(f));
+    if (!f) return;
+    if (f.size > 1024 * 1024) {
+      setError("Ảnh vượt quá 1 MB.");
+      e.target.value = ""; // bỏ chọn file quá lớn
+      return;
     }
+    setError("");
+    setFile(f);
+    setPreview(URL.createObjectURL(f));
   }
 
   function handleSubmit(e) {

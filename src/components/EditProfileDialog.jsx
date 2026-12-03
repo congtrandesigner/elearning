@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Dialog from "./Dialog";
 import { updateMyInfo } from "../services/userApi";
+import { isEmail, isEmpty } from "../utils/validators";
 
 function EditProfileDialog({ user, onClose, onSaved }) {
   const [form, setForm] = useState({
@@ -23,8 +24,16 @@ function EditProfileDialog({ user, onClose, onSaved }) {
   function handleSubmit(e) {
     e.preventDefault();
     setError("");
-    if (!form.hoTen.trim() || !form.email.trim()) {
+    if (isEmpty(form.hoTen) || isEmpty(form.email)) {
       setError("Vui lòng nhập họ tên và email.");
+      return;
+    }
+    if (!isEmail(form.email)) {
+      setError("Email không hợp lệ.");
+      return;
+    }
+    if (form.matKhau && form.matKhau.length < 6) {
+      setError("Mật khẩu mới ít nhất 6 ký tự.");
       return;
     }
     setLoading(true);

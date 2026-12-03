@@ -62,6 +62,11 @@
     color: var(--semantic-color-content-error);
   }
 
+  .field-error {
+    @include text(caption);
+    color: var(--semantic-color-content-error);
+  }
+
   &__switch {
     text-align: center;
     @include text(caption);

@@ -4,6 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { login, register } from "../services/userApi";
 import logo from "../assets/logo.png";
 import { useToast } from "../components/Toast";
+import { isEmail, isEmpty } from "../utils/validators";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -18,9 +19,25 @@ function LoginPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({}); // lỗi theo từng ô (khi đăng ký)
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  // Kiểm tra dữ liệu trước khi gửi
+  function validate() {
+    const err = {};
+    if (isEmpty(form.taiKhoan)) err.taiKhoan = "Vui lòng nhập tài khoản.";
+    if (isEmpty(form.matKhau)) err.matKhau = "Vui lòng nhập mật khẩu.";
+    else if (mode === "register" && form.matKhau.length < 6)
+      err.matKhau = "Mật khẩu ít nhất 6 ký tự.";
+    if (mode === "register") {
+      if (isEmpty(form.hoTen)) err.hoTen = "Vui lòng nhập họ tên.";
+      if (isEmpty(form.email)) err.email = "Vui lòng nhập email.";
+      else if (!isEmail(form.email)) err.email = "Email không hợp lệ.";
+    }
+    return err;
   }
 
   // Sau khi đăng nhập thành công: lưu phiên và điều hướng
@@ -38,11 +55,9 @@ function LoginPage() {
     e.preventDefault();
     setError("");
 
-    // Kiểm tra cơ bản
-    if (!form.taiKhoan.trim() || !form.matKhau.trim()) {
-      setError("Vui lòng nhập tài khoản và mật khẩu.");
-      return;
-    }
+    const err = validate();
+    setErrors(err);
+    if (Object.keys(err).length > 0) return;
 
     setLoading(true);
     if (mode === "login") {
@@ -75,6 +90,7 @@ function LoginPage() {
         <label>
           Tài khoản
           <input name="taiKhoan" value={form.taiKhoan} onChange={handleChange} />
+          {errors.taiKhoan && <span className="field-error">{errors.taiKhoan}</span>}
         </label>
 
         <label>
@@ -85,6 +101,7 @@ function LoginPage() {
             value={form.matKhau}
             onChange={handleChange}
           />
+          {errors.matKhau && <span className="field-error">{errors.matKhau}</span>}
         </label>
 
         {/* Các trường chỉ có khi đăng ký */}
@@ -93,6 +110,7 @@ function LoginPage() {
             <label>
               Họ tên
               <input name="hoTen" value={form.hoTen} onChange={handleChange} />
+              {errors.hoTen && <span className="field-error">{errors.hoTen}</span>}
             </label>
             <label>
               Email
@@ -102,6 +120,7 @@ function LoginPage() {
                 value={form.email}
                 onChange={handleChange}
               />
+              {errors.email && <span className="field-error">{errors.email}</span>}
             </label>
             <label>
               Số điện thoại
