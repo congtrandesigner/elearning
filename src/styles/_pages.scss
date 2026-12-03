@@ -1,0 +1,142 @@
+// Style cho trang danh sách (S11) và chi tiết khóa học (S12).
+@use "tokens" as *;
+
+// ---- S11 Danh sách ----
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  h1 {
+    @include text(h2);
+    color: var(--semantic-color-content-primary);
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+
+  &__page,
+  &__arrow {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--semantic-radius-md);
+    background: var(--semantic-color-bg-surface);
+    color: var(--semantic-color-content-primary);
+    @include text(button);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+      border-color: var(--semantic-color-border-focus);
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  &__page.is-active {
+    background: var(--semantic-color-action-primary-default);
+    color: var(--semantic-color-content-on-primary);
+    border-color: var(--semantic-color-action-primary-default);
+  }
+}
+
+// ---- S12 Chi tiết ----
+.course-detail {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h1 {
+      @include text(h1);
+      color: var(--semantic-color-content-primary);
+    }
+    h2 {
+      @include text(h3);
+      color: var(--semantic-color-content-primary);
+    }
+  }
+
+  &__image {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: var(--semantic-radius-lg);
+    overflow: hidden;
+    background: var(--semantic-color-bg-surface-subtle);
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--semantic-color-content-secondary);
+    @include text(body);
+    .icon {
+      font-size: 20px;
+      vertical-align: middle;
+    }
+  }
+
+  &__desc {
+    @include text(body);
+    color: var(--semantic-color-content-secondary);
+    white-space: pre-line;
+  }
+
+  // Thẻ đăng ký bên phải (desktop) - dính khi cuộn
+  &__enroll {
+    width: 360px;
+    position: sticky;
+    top: 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--semantic-color-bg-surface);
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--semantic-radius-lg);
+
+    .btn-primary {
+      width: 100%;
+    }
+  }
+}
+
+.enroll-message {
+  @include text(caption);
+  &--success {
+    color: var(--semantic-color-content-link);
+  }
+  &--error {
+    color: var(--semantic-color-content-error);
+  }
+}
+
+@media (max-width: 1023px) {
+  .course-detail {
+    flex-direction: column;
+    &__enroll {
+      width: 100%;
+      position: static;
+    }
+  }
+}

@@ -2,6 +2,7 @@
 @use "tokens" as *; // nạp tất cả biến token (--primitive / --semantic / --component) + mixin text()
 @use "layout";      // header, footer, vùng nội dung
 @use "home";        // trang chủ
+@use "pages";       // danh sách (S11) + chi tiết (S12)
 @use "components";  // nút, chip, thẻ khóa học
 
 // ---- Reset đơn giản ----
