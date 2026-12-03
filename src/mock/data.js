@@ -34,6 +34,15 @@ export const demoCourses = [
   course("DB01", "Cơ sở dữ liệu SQL", "BackEnd", "Lập trình Backend", 760, "Thiết kế và truy vấn cơ sở dữ liệu quan hệ với SQL, từ cơ bản đến nâng cao."),
 ];
 
+// Danh sách người dùng demo (cho trang quản trị).
+export const demoUsers = [
+  { taiKhoan: "hv001", hoTen: "Nguyễn Văn An", email: "an@gmail.com", soDT: "0901111111", maLoaiNguoiDung: "HV", maNhom: "GP01" },
+  { taiKhoan: "hv002", hoTen: "Trần Thị Bình", email: "binh@gmail.com", soDT: "0902222222", maLoaiNguoiDung: "HV", maNhom: "GP01" },
+  { taiKhoan: "hv003", hoTen: "Lê Hoàng Cường", email: "cuong@gmail.com", soDT: "0903333333", maLoaiNguoiDung: "HV", maNhom: "GP01" },
+  { taiKhoan: "gv001", hoTen: "Phạm Thu Hà", email: "ha@cybersoft.edu.vn", soDT: "0904444444", maLoaiNguoiDung: "GV", maNhom: "GP01" },
+  { taiKhoan: "hv004", hoTen: "Võ Minh Dũng", email: "dung@gmail.com", soDT: "0905555555", maLoaiNguoiDung: "HV", maNhom: "GP01" },
+];
+
 // Tài khoản demo để đăng nhập thử (mật khẩu bất kỳ).
 // taiKhoan "gv" -> Giáo vụ (vào được trang quản trị), còn lại -> Học viên.
 export function demoLogin(taiKhoan) {

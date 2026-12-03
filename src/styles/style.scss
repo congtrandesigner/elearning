@@ -6,6 +6,7 @@
 @use "auth";        // đăng nhập / đăng ký (S01 / S13)
 @use "profile";     // hồ sơ + tab (S14)
 @use "dialog";      // hộp thoại + form dùng chung
+@use "admin";       // trang quản trị (S02, S03, ...)
 @use "components";  // nút, chip, thẻ khóa học
 
 // ---- Reset đơn giản ----

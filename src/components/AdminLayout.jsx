@@ -1,23 +1,55 @@
-// Khung chung cho trang quản trị: sidebar bên trái + nội dung bên phải.
-// TODO: kiểm tra quyền GV, nếu không phải GV thì chuyển sang trang 403.
-import { Outlet, Link } from "react-router-dom";
+// Khung trang quản trị (S02): sidebar + nội dung. Chỉ Giáo vụ (GV) được vào.
+import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
 
 function AdminLayout() {
+  const navigate = useNavigate();
+  const userJson = localStorage.getItem("user");
+  const user = userJson ? JSON.parse(userJson) : null;
+
+  // Chưa đăng nhập -> sang trang đăng nhập
+  if (!user) {
+    navigate("/dang-nhap");
+    return null;
+  }
+
+  // Đã đăng nhập nhưng không phải GV -> báo không có quyền (403)
+  if (user.maLoaiNguoiDung !== "GV") {
+    return (
+      <div className="state-msg" style={{ padding: 40, alignItems: "center" }}>
+        <h1>403 - Bạn không có quyền truy cập</h1>
+        <p>Trang quản trị chỉ dành cho tài khoản Giáo vụ.</p>
+        <Link to="/" className="btn-primary">Về trang học viên</Link>
+      </div>
+    );
+  }
+
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      {/* TODO (S02): sidebar đầy đủ */}
-      <aside style={{ width: 260, padding: 16, borderRight: "1px solid #ddd" }}>
-        <h3>Quản trị</h3>
-        <nav style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <Link to="/admin/nguoi-dung">Quản lý người dùng</Link>
-          <Link to="/admin/khoa-hoc">Quản lý khóa học</Link>
-          <Link to="/admin/ghi-danh/khoa-hoc">Ghi danh theo khóa học</Link>
-          <Link to="/admin/ghi-danh/hoc-vien">Ghi danh theo học viên</Link>
-          <Link to="/">← Về trang học viên</Link>
+    <div className="admin-layout">
+      <aside className="admin-sidebar">
+        <Link to="/" className="admin-sidebar__logo">
+          <img src={logo} alt="CyberSoft" />
+        </Link>
+        <nav className="admin-sidebar__nav">
+          <NavLink to="/admin/nguoi-dung">
+            <span className="icon">group</span> Quản lý người dùng
+          </NavLink>
+          <NavLink to="/admin/khoa-hoc">
+            <span className="icon">school</span> Quản lý khóa học
+          </NavLink>
+          <NavLink to="/admin/ghi-danh/khoa-hoc">
+            <span className="icon">how_to_reg</span> Ghi danh theo khóa học
+          </NavLink>
+          <NavLink to="/admin/ghi-danh/hoc-vien">
+            <span className="icon">person</span> Ghi danh theo học viên
+          </NavLink>
         </nav>
+        <Link to="/" className="admin-sidebar__back">
+          <span className="icon">arrow_back</span> Về trang học viên
+        </Link>
       </aside>
 
-      <main style={{ flex: 1, padding: 16 }}>
+      <main className="admin-main">
         <Outlet />
       </main>
     </div>

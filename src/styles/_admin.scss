@@ -1,0 +1,173 @@
+// Trang quản trị: layout sidebar, bảng, thanh công cụ.
+@use "tokens" as *;
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--semantic-color-bg-page);
+}
+
+// ---- Sidebar ----
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--semantic-color-bg-surface);
+  border-right: 1px solid var(--semantic-color-border-default);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  &__logo img {
+    height: 40px;
+    width: auto;
+    margin-bottom: 16px;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--semantic-radius-md);
+      color: var(--semantic-color-content-nav);
+      @include text(button);
+      .icon { font-size: 20px; }
+
+      &:hover {
+        background: var(--semantic-color-bg-hover);
+        color: var(--semantic-color-content-primary);
+      }
+      // NavLink tự thêm class "active" cho mục đang mở
+      &.active {
+        background: var(--semantic-color-bg-selected);
+        color: var(--semantic-color-content-nav-active);
+      }
+    }
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    color: var(--semantic-color-content-secondary);
+    @include text(button);
+    .icon { font-size: 20px; }
+  }
+}
+
+// ---- Vùng nội dung ----
+.admin-main {
+  flex: 1;
+  padding: 32px;
+  overflow-x: auto;
+}
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    h1 {
+      @include text(h2);
+      color: var(--semantic-color-content-primary);
+    }
+  }
+}
+
+.admin-toolbar {
+  display: flex;
+  gap: 12px;
+
+  input {
+    flex: 1;
+    max-width: 360px;
+    height: var(--component-text-input-height);
+    padding-inline: 12px;
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--component-text-input-radius);
+    @include text(body);
+    &:focus {
+      outline: none;
+      border-color: var(--semantic-color-border-focus);
+    }
+  }
+}
+
+// ---- Bảng ----
+.table-wrap {
+  overflow-x: auto;
+  background: var(--semantic-color-bg-surface);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-lg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  @include text(body);
+
+  th,
+  td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--semantic-color-border-default);
+    white-space: nowrap;
+  }
+  th {
+    @include text(label);
+    color: var(--semantic-color-content-secondary);
+    background: var(--semantic-color-bg-surface-subtle);
+  }
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+  tbody tr:hover {
+    background: var(--semantic-color-bg-hover);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 4px;
+
+    button {
+      border: none;
+      background: transparent;
+      color: var(--semantic-color-content-secondary);
+      padding: 6px;
+      border-radius: var(--semantic-radius-md);
+      display: inline-flex;
+      .icon { font-size: 20px; }
+      &:hover {
+        background: var(--semantic-color-bg-selected);
+        color: var(--semantic-color-content-primary);
+      }
+    }
+  }
+}
+
+// ---- Màn hình nhỏ: sidebar co lại ----
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 72px;
+    a span:not(.icon),
+    &__logo img { display: none; }
+  }
+  .admin-main { padding: 16px; }
+}
