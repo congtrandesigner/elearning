@@ -1,0 +1,70 @@
+// Trang đăng nhập / đăng ký (S01 / S13).
+@use "tokens" as *;
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--semantic-color-bg-page);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background: var(--semantic-color-bg-surface);
+  border-radius: var(--semantic-radius-lg);
+  box-shadow: var(--shadow-dialog);
+
+  &__logo {
+    height: 48px;
+    width: auto;
+    margin: 0 auto;
+  }
+
+  h1 {
+    @include text(h2);
+    text-align: center;
+    color: var(--semantic-color-content-primary);
+  }
+
+  // Mỗi label bọc 1 input bên trong
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    @include text(label);
+    color: var(--semantic-color-content-primary);
+  }
+
+  input {
+    height: var(--component-text-input-height);
+    padding-inline: 12px;
+    border: 1px solid var(--semantic-color-border-default);
+    border-radius: var(--component-text-input-radius);
+    background: var(--component-text-input-background);
+    color: var(--component-text-input-content);
+    @include text(body);
+
+    &:focus {
+      outline: none;
+      border-color: var(--semantic-color-border-focus);
+    }
+  }
+
+  &__error {
+    @include text(caption);
+    color: var(--semantic-color-content-error);
+  }
+
+  &__switch {
+    text-align: center;
+    @include text(caption);
+    color: var(--semantic-color-content-secondary);
+  }
+}

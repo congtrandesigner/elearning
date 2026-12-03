@@ -3,6 +3,7 @@
 @use "layout";      // header, footer, vùng nội dung
 @use "home";        // trang chủ
 @use "pages";       // danh sách (S11) + chi tiết (S12)
+@use "auth";        // đăng nhập / đăng ký (S01 / S13)
 @use "components";  // nút, chip, thẻ khóa học
 
 // ---- Reset đơn giản ----
