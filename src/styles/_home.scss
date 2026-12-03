@@ -15,7 +15,7 @@
     margin-top: calc(-1 * var(--semantic-spacing-layout-section-y));
     overflow: hidden;
     // Nền gradient + sóng (ảnh bg-hero trong src/assets)
-    background: url("../assets/bg-hero.png") center / cover no-repeat;
+    background: url("../assets/bg-hero.jpg") center / cover no-repeat;
   }
   // Nội dung hero căn giữa theo khung nội dung
   &__hero-inner {
