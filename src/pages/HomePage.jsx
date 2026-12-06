@@ -19,7 +19,9 @@ function HomePage() {
     Promise.all([getCategories(), getCourses()])
       .then(([catRes, courseRes]) => {
         setCategories(catRes.data);
-        setCourses(courseRes.data.slice(0, 8)); // trang chủ chỉ hiện 8 khóa
+        // Bỏ các khóa rác thiếu mã (dữ liệu dùng chung có nhiều khóa lỗi)
+        const valid = courseRes.data.filter((c) => c.maKhoaHoc);
+        setCourses(valid.slice(0, 8)); // trang chủ chỉ hiện 8 khóa
       })
       .catch(() => setError(true))
       .finally(() => setLoading(false));

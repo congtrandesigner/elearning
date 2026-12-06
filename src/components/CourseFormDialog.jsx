@@ -10,7 +10,11 @@ function CourseFormDialog({ course, onClose, onSaved }) {
   const [form, setForm] = useState({
     maKhoaHoc: course?.maKhoaHoc || "",
     tenKhoaHoc: course?.tenKhoaHoc || "",
-    maDanhMucKhoaHoc: course?.danhMucKhoaHoc?.maDanhMucKhoaHoc || "",
+    // API thật dùng "maDanhMucKhoahoc" (h thường); đọc cả 2 cách cho chắc
+    maDanhMucKhoaHoc:
+      course?.danhMucKhoaHoc?.maDanhMucKhoahoc ||
+      course?.danhMucKhoaHoc?.maDanhMucKhoaHoc ||
+      "",
     moTa: course?.moTa || "",
     hinhAnh: course?.hinhAnh || "",
   });

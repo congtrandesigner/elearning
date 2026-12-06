@@ -28,7 +28,8 @@ function CourseListPage() {
 
     request
       .then((res) => {
-        setCourses(res.data);
+        // Bỏ các khóa rác thiếu mã (dữ liệu dùng chung có nhiều khóa lỗi)
+        setCourses(res.data.filter((c) => c.maKhoaHoc));
         setPage(1);
       })
       .catch(() => setError(true))
