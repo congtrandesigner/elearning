@@ -17,6 +17,11 @@ function CourseFormDialog({ course, onClose, onSaved }) {
       "",
     moTa: course?.moTa || "",
     hinhAnh: course?.hinhAnh || "",
+    // Giữ nguyên khi sửa; khi thêm mới sẽ được tự điền ở tầng API
+    ngayTao: course?.ngayTao || "",
+    taiKhoanNguoiTao: course?.nguoiTao || course?.taiKhoanNguoiTao || "",
+    luotXem: course?.luotXem || 0,
+    danhGia: course?.danhGia || 0,
   });
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(course?.hinhAnh || "");

@@ -21,6 +21,24 @@ cp .env.example .env   # rồi điền token nếu đã có
 npm run dev
 ```
 
+Mặc định chạy ở `http://localhost:5173`.
+
+## 🔑 Tài khoản đăng nhập (dành cho người chấm)
+
+Khu **Quản trị** (`/admin/...`) chỉ cho tài khoản **Giáo vụ (GV)** vào; học viên (HV) sẽ báo **403 - không có quyền** (đúng theo đặc tả mục 11–12). Có 2 cách đăng nhập để chấm:
+
+**Cách 1 — Chấm nhanh giao diện, KHÔNG cần token (chế độ demo):**
+1. Để trống `VITE_TOKEN_CYBERSOFT` trong `.env` (mặc định đã trống) → app tự chạy dữ liệu mẫu.
+2. Vào `/dang-nhap`, đăng nhập:
+   - Tài khoản **`gv`** + mật khẩu bất kỳ → vào vai **Giáo vụ** (xem được toàn bộ trang quản trị).
+   - Tài khoản khác (vd `hv`) + mật khẩu bất kỳ → vào vai **Học viên**.
+
+**Cách 2 — Chấm với DỮ LIỆU THẬT (API CyberSoft):**
+1. Điền token lớp vào `.env`: `VITE_TOKEN_CYBERSOFT=<token CyberSoft của lớp>` rồi chạy lại `npm run dev`.
+2. Vào `/dang-nhap`, đăng nhập bằng **tài khoản Giáo vụ (GV) thật** do CyberSoft cấp để vào khu quản trị.
+
+> Lưu ý: file `.env` (chứa token) **không được đẩy lên Git** theo quy định đề bài (không hardcode token/tài khoản trong source). Khi chấm dữ liệu thật, người chấm tự điền token lớp của mình vào `.env`.
+
 ## Cấu hình API (.env)
 
 ```
@@ -32,10 +50,7 @@ Mọi request đều gắn header `TokenCybersoft`. Request cần đăng nhập 
 
 ## Chế độ demo (chạy khi chưa có token)
 
-Khi `.env` chưa điền `VITE_TOKEN_CYBERSOFT`, app tự chạy ở **chế độ demo**: dùng dữ liệu mẫu trong `src/mock/data.js` thay cho API thật. Nhờ đó xem được giao diện mà không cần token.
-
-- Đăng nhập thử: gõ tài khoản **`gv`** (bất kỳ mật khẩu) để vào vai Giáo vụ (trang quản trị); gõ tài khoản khác để vào vai Học viên.
-- Khi có token hợp lệ, điền vào `.env` → app **tự chuyển sang API thật**, không cần sửa code.
+Khi `.env` chưa điền `VITE_TOKEN_CYBERSOFT`, app tự chạy ở **chế độ demo**: dùng dữ liệu mẫu trong `src/mock/data.js` thay cho API thật (xem phần đăng nhập ở trên). Khi điền token hợp lệ vào `.env`, app **tự chuyển sang API thật**, không cần sửa code.
 
 ## Cấu trúc thư mục
 

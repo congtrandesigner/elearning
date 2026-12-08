@@ -116,7 +116,7 @@
 
   &__head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
 
@@ -124,6 +124,12 @@
       @include text(h2);
       color: var(--semantic-color-content-primary);
     }
+  }
+
+  &__sub {
+    margin-top: 4px;
+    @include text(body);
+    color: var(--semantic-color-content-secondary);
   }
 }
 
@@ -146,12 +152,79 @@
   }
 }
 
-// ---- Bảng ----
-.table-wrap {
-  overflow-x: auto;
+// ---- Thẻ chứa bảng (header tìm kiếm + bảng + phân trang) ----
+.table-card {
   background: var(--semantic-color-bg-surface);
   border: 1px solid var(--semantic-color-border-default);
   border-radius: var(--semantic-radius-lg);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--semantic-color-border-default);
+  }
+
+  &__count {
+    @include text(label);
+    color: var(--semantic-color-content-secondary);
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--semantic-color-border-default);
+  }
+
+  &__range {
+    @include text(label);
+    color: var(--semantic-color-content-secondary);
+  }
+
+  // Phân trang trong thẻ không cần căn giữa / margin trên
+  .pagination {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+}
+
+// Ô tìm kiếm có icon kính lúp bên trong
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 360px;
+  height: var(--component-text-input-height);
+  padding-inline: 12px;
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--component-text-input-radius);
+
+  .icon {
+    font-size: 20px;
+    color: var(--semantic-color-content-secondary);
+  }
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    @include text(body);
+    &:focus { outline: none; }
+  }
+  &:focus-within {
+    border-color: var(--semantic-color-border-focus);
+  }
+}
+
+// ---- Bảng ----
+.table-wrap {
+  overflow-x: auto;
 }
 
 .table {
@@ -180,10 +253,25 @@
 
   &__thumb {
     width: 64px;
-    height: 36px;
+    height: 40px;
     object-fit: cover;
     border-radius: var(--semantic-radius-sm);
     background: var(--semantic-color-bg-surface-subtle);
+
+    // Ô placeholder khi không có ảnh
+    &--empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--semantic-color-border-default);
+      color: var(--semantic-color-content-secondary);
+      .icon { font-size: 20px; }
+    }
+  }
+
+  &__code {
+    font-weight: 600;
+    color: var(--semantic-color-content-primary);
   }
 
   &__title {
@@ -211,8 +299,20 @@
         background: var(--semantic-color-bg-selected);
         color: var(--semantic-color-content-primary);
       }
+      // Nút xóa: màu đỏ cảnh báo
+      &.is-danger {
+        color: var(--semantic-color-content-danger, #d92d20);
+        &:hover { background: rgba(217, 45, 32, 0.1); }
+      }
     }
   }
+}
+
+// Chip nhỏ dùng trong bảng (không bấm được)
+.chip--sm {
+  height: 24px;
+  padding-inline: 10px;
+  pointer-events: none;
 }
 
 // ---- Ghi danh (S08 / S09) ----

@@ -11,6 +11,36 @@ function fakeResponse(data) {
   return Promise.resolve({ data });
 }
 
+// Ngày hôm nay theo định dạng dd/MM/yyyy (API yêu cầu)
+function today() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}/${d.getFullYear()}`;
+}
+
+// Tài khoản GV đang đăng nhập (dùng làm người tạo khóa học)
+function currentAccount() {
+  try {
+    const user = JSON.parse(localStorage.getItem("user"));
+    return user?.taiKhoan || "";
+  } catch {
+    return "";
+  }
+}
+
+// Bổ sung các field API bắt buộc mà form không nhập trực tiếp
+function fullPayload(form) {
+  return {
+    ...form,
+    maNhom: MA_NHOM,
+    ngayTao: form.ngayTao || today(),
+    taiKhoanNguoiTao: form.taiKhoanNguoiTao || currentAccount(),
+    luotXem: form.luotXem || 0,
+    danhGia: form.danhGia || 0,
+  };
+}
+
 // Lấy / tìm kiếm danh sách khóa học (cho trang quản trị)
 export function getAdminCourses(tenKhoaHoc = "") {
   if (USE_MOCK) {
@@ -30,10 +60,7 @@ export function addCourse(form) {
     mockCourses = [{ ...form, luotXem: 0 }, ...mockCourses];
     return fakeResponse({ message: "Thêm demo thành công" });
   }
-  return axiosClient.post("/api/QuanLyKhoaHoc/ThemKhoaHoc", {
-    ...form,
-    maNhom: MA_NHOM,
-  });
+  return axiosClient.post("/api/QuanLyKhoaHoc/ThemKhoaHoc", fullPayload(form));
 }
 
 // Cập nhật khóa học
@@ -44,10 +71,7 @@ export function updateCourse(form) {
     );
     return fakeResponse({ message: "Cập nhật demo thành công" });
   }
-  return axiosClient.put("/api/QuanLyKhoaHoc/CapNhatKhoaHoc", {
-    ...form,
-    maNhom: MA_NHOM,
-  });
+  return axiosClient.put("/api/QuanLyKhoaHoc/CapNhatKhoaHoc", fullPayload(form));
 }
 
 // Xóa khóa học
